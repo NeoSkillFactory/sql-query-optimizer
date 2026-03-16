@@ -1,0 +1,12 @@
+{
+  "emoji": "⚡",
+  "name": "sql-query-optimizer",
+  "version": "1.0.0",
+  "description": "Detects and optimizes slow SQL queries via execution plan analysis, index suggestions, and query rewrites",
+  "author": "NeoSkillFactory",
+  "license": "MIT",
+  "required_binaries": ["python3"],
+  "tags": ["sql", "database", "performance", "optimization", "postgresql", "mysql", "sqlite"],
+  "homepage": "https://github.com/NeoSkillFactory/sql-query-optimizer",
+  "category": "database"
+}

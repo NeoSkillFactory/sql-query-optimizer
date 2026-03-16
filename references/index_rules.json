@@ -1,0 +1,130 @@
+{
+  "postgresql": {
+    "equality_predicate": {
+      "type": "btree",
+      "priority": "high",
+      "syntax": "CREATE INDEX idx_{table}_{col} ON {table} ({col})"
+    },
+    "range_predicate": {
+      "type": "btree",
+      "priority": "medium",
+      "syntax": "CREATE INDEX idx_{table}_{col} ON {table} ({col})",
+      "note": "For composite indexes, place equality columns before range columns"
+    },
+    "expression_in_where": {
+      "type": "expression_index",
+      "priority": "high",
+      "syntax": "CREATE INDEX idx_{table}_{col}_lower ON {table} (LOWER({col}))",
+      "note": "Create expression index matching the function used in WHERE"
+    },
+    "partial_index": {
+      "type": "btree",
+      "priority": "medium",
+      "syntax": "CREATE INDEX idx_{table}_{col}_active ON {table} ({col}) WHERE {condition}",
+      "note": "Use when most queries filter on a constant boolean condition"
+    },
+    "composite_index": {
+      "type": "btree",
+      "priority": "high",
+      "syntax": "CREATE INDEX idx_{table}_{cols} ON {table} ({col1}, {col2})",
+      "note": "Column order matters: equality columns first, then range, then sort"
+    },
+    "join_column": {
+      "type": "btree",
+      "priority": "high",
+      "syntax": "CREATE INDEX idx_{table}_{col} ON {table} ({col})",
+      "note": "Index the column on the inner/right side of the JOIN"
+    },
+    "order_by": {
+      "type": "btree",
+      "priority": "low",
+      "syntax": "CREATE INDEX idx_{table}_{col} ON {table} ({col})",
+      "note": "Include ORDER BY columns in composite index for index-only sort"
+    },
+    "gin_array": {
+      "type": "gin",
+      "priority": "medium",
+      "syntax": "CREATE INDEX idx_{table}_{col}_gin ON {table} USING gin ({col})",
+      "trigger": "ANY() or @> operator on array column"
+    },
+    "text_pattern_ops": {
+      "type": "btree",
+      "priority": "medium",
+      "syntax": "CREATE INDEX idx_{table}_{col}_pattern ON {table} ({col} text_pattern_ops)",
+      "trigger": "LIKE 'prefix%' queries with non-C locale"
+    }
+  },
+  "mysql": {
+    "equality_predicate": {
+      "type": "btree",
+      "priority": "high",
+      "syntax": "CREATE INDEX idx_{table}_{col} ON {table} ({col})"
+    },
+    "range_predicate": {
+      "type": "btree",
+      "priority": "medium",
+      "syntax": "CREATE INDEX idx_{table}_{col} ON {table} ({col})"
+    },
+    "composite_index": {
+      "type": "btree",
+      "priority": "high",
+      "syntax": "CREATE INDEX idx_{table}_{cols} ON {table} ({col1}, {col2})",
+      "note": "Leftmost prefix rule applies"
+    },
+    "join_column": {
+      "type": "btree",
+      "priority": "high",
+      "syntax": "CREATE INDEX idx_{table}_{col} ON {table} ({col})"
+    },
+    "fulltext": {
+      "type": "fulltext",
+      "priority": "medium",
+      "syntax": "CREATE FULLTEXT INDEX idx_{table}_{col}_ft ON {table} ({col})",
+      "trigger": "LIKE '%term%' on text columns"
+    },
+    "covering_index": {
+      "type": "btree",
+      "priority": "medium",
+      "syntax": "CREATE INDEX idx_{table}_covering ON {table} ({where_cols}, {select_cols})",
+      "note": "Include SELECT columns to enable index-only scan"
+    },
+    "order_by": {
+      "type": "btree",
+      "priority": "low",
+      "syntax": "CREATE INDEX idx_{table}_{col} ON {table} ({col})"
+    }
+  },
+  "sqlite": {
+    "equality_predicate": {
+      "type": "btree",
+      "priority": "high",
+      "syntax": "CREATE INDEX idx_{table}_{col} ON {table} ({col})"
+    },
+    "range_predicate": {
+      "type": "btree",
+      "priority": "medium",
+      "syntax": "CREATE INDEX idx_{table}_{col} ON {table} ({col})"
+    },
+    "composite_index": {
+      "type": "btree",
+      "priority": "high",
+      "syntax": "CREATE INDEX idx_{table}_{cols} ON {table} ({col1}, {col2})"
+    },
+    "join_column": {
+      "type": "btree",
+      "priority": "high",
+      "syntax": "CREATE INDEX idx_{table}_{col} ON {table} ({col})"
+    },
+    "covering_index": {
+      "type": "btree",
+      "priority": "medium",
+      "syntax": "CREATE INDEX idx_{table}_covering ON {table} ({col1}, {col2})",
+      "note": "SQLite supports covering indexes"
+    },
+    "order_by": {
+      "type": "btree",
+      "priority": "low",
+      "syntax": "CREATE INDEX idx_{table}_{col} ON {table} ({col})"
+    }
+  }
+}

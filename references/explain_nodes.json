@@ -1,0 +1,178 @@
+{
+  "postgresql": {
+    "Seq Scan": {
+      "description": "Full sequential scan of table — reads every row",
+      "severity_if": "rows > 10000",
+      "default_severity": "warning",
+      "fix": "Add index on filter columns to enable Index Scan"
+    },
+    "Index Scan": {
+      "description": "Reads rows via B-tree index lookup",
+      "default_severity": "info",
+      "fix": null
+    },
+    "Index Only Scan": {
+      "description": "Reads data directly from index without visiting table (covering index)",
+      "default_severity": "info",
+      "fix": null
+    },
+    "Bitmap Heap Scan": {
+      "description": "Two-pass scan: bitmap index scan builds a bitmap, then heap scan fetches matching rows",
+      "default_severity": "info",
+      "fix": "Generally efficient; consider if too many rows match"
+    },
+    "Bitmap Index Scan": {
+      "description": "Builds a bitmap of matching row locations from an index",
+      "default_severity": "info",
+      "fix": null
+    },
+    "Nested Loop": {
+      "description": "Nested loop join — iterates inner relation for each outer row",
+      "severity_if": "loops > 100",
+      "default_severity": "info",
+      "fix": "Consider adding index on inner table's join column to reduce loop cost"
+    },
+    "Hash Join": {
+      "description": "Hash-based join — builds hash table on inner relation",
+      "severity_if": "Batches > 1",
+      "default_severity": "info",
+      "fix": "Increase work_mem or reduce inner relation size if batching to disk"
+    },
+    "Merge Join": {
+      "description": "Merge join on sorted inputs",
+      "default_severity": "info",
+      "fix": null
+    },
+    "Sort": {
+      "description": "In-memory or disk sort operation",
+      "severity_if": "Sort Method contains 'external'",
+      "default_severity": "info",
+      "fix": "Add index on sort columns or increase work_mem to avoid disk sort"
+    },
+    "Aggregate": {
+      "description": "Aggregation operation (COUNT, SUM, etc.)",
+      "default_severity": "info",
+      "fix": null
+    },
+    "HashAggregate": {
+      "description": "Hash-based aggregation",
+      "severity_if": "Batches > 1",
+      "default_severity": "info",
+      "fix": "Increase work_mem if spilling to disk"
+    },
+    "Materialize": {
+      "description": "Materializes subquery results into memory",
+      "default_severity": "info",
+      "fix": "May indicate suboptimal subquery; consider rewriting"
+    },
+    "Subquery Scan": {
+      "description": "Scans results of a subquery",
+      "default_severity": "info",
+      "fix": null
+    },
+    "CTE Scan": {
+      "description": "Scans results of a Common Table Expression",
+      "default_severity": "info",
+      "fix": "In PostgreSQL < 12, CTEs are optimization fences; consider inlining"
+    },
+    "Limit": {
+      "description": "Limits output rows",
+      "default_severity": "info",
+      "fix": null
+    },
+    "Gather": {
+      "description": "Collects results from parallel workers",
+      "default_severity": "info",
+      "fix": null
+    }
+  },
+  "mysql": {
+    "ALL": {
+      "description": "Full table scan — reads every row in the table",
+      "severity": "critical",
+      "fix": "Add index or refine WHERE clause to avoid full scan"
+    },
+    "index": {
+      "description": "Full index scan — reads every entry in the index",
+      "severity": "warning",
+      "fix": "Refine query to use range or ref access"
+    },
+    "range": {
+      "description": "Index range scan — reads a subset of index entries",
+      "severity": "info",
+      "fix": null
+    },
+    "ref": {
+      "description": "Non-unique index lookup — matches multiple rows",
+      "severity": "info",
+      "fix": null
+    },
+    "eq_ref": {
+      "description": "Unique index lookup — matches at most one row",
+      "severity": "info",
+      "fix": null
+    },
+    "const": {
+      "description": "Constant lookup — table has at most one matching row (primary key or unique index)",
+      "severity": "info",
+      "fix": null
+    },
+    "system": {
+      "description": "System table with only one row",
+      "severity": "info",
+      "fix": null
+    },
+    "Using filesort": {
+      "description": "MySQL must perform an additional sort pass",
+      "severity": "warning",
+      "fix": "Add index on ORDER BY columns"
+    },
+    "Using temporary": {
+      "description": "MySQL creates a temporary table for the query",
+      "severity": "warning",
+      "fix": "Optimize GROUP BY or DISTINCT to avoid temporary table"
+    },
+    "Using where": {
+      "description": "WHERE clause filters rows after index lookup",
+      "severity": "info",
+      "fix": null
+    },
+    "Using index": {
+      "description": "Covering index — all needed columns are in the index",
+      "severity": "info",
+      "fix": null
+    }
+  },
+  "sqlite": {
+    "SCAN TABLE": {
+      "description": "Full table scan — reads every row",
+      "severity": "warning",
+      "fix": "Add index on filter/join columns"
+    },
+    "SEARCH TABLE": {
+      "description": "Index-assisted search",
+      "severity": "info",
+      "fix": null
+    },
+    "USE TEMP B-TREE": {
+      "description": "Temporary B-tree created for sorting or grouping",
+      "severity": "warning",
+      "fix": "Add index on ORDER BY or GROUP BY columns"
+    },
+    "USING INDEX": {
+      "description": "Using an index for lookup",
+      "severity": "info",
+      "fix": null
+    },
+    "USING COVERING INDEX": {
+      "description": "All needed columns are in the index (covering index)",
+      "severity": "info",
+      "fix": null
+    },
+    "COMPOUND SUBQUERIES": {
+      "description": "Multiple subqueries combined",
+      "severity": "info",
+      "fix": "Consider rewriting as JOINs if performance is poor"
+    }
+  }
+}

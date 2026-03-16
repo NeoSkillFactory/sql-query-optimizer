@@ -1,0 +1,8 @@
+node_modules/
+.env*
+*.log
+dist/
+coverage/
+__pycache__/
+*.pyc
+.pytest_cache/
